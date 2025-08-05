@@ -1,0 +1,3 @@
+2
+mensagem secreta
+outro texto para criptografar

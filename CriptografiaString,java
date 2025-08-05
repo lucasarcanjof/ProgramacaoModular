@@ -1,0 +1,51 @@
+import java.util.Scanner;
+
+public class CriptografiaString {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        System.out.print("Digite a string a ser criptografada: ");
+        String texto = scanner.nextLine();
+        
+        String criptografado = criptografar(texto);
+        System.out.println("Texto criptografado: " + criptografado);
+        
+        scanner.close();
+    }
+    
+    public static String criptografar(String texto) {
+        // Determinar o número de blocos de 5 caracteres necessários
+        int numBlocos = (int) Math.ceil((double) texto.length() / 5);
+        
+        // Criar uma matriz para armazenar os blocos
+        char[][] blocos = new char[numBlocos][5];
+        
+        // Preencher a matriz com os caracteres
+        int index = 0;
+        for (int i = 0; i < numBlocos; i++) {
+            for (int j = 0; j < 5; j++) {
+                if (index < texto.length()) {
+                    blocos[i][j] = texto.charAt(index++);
+                } else {
+                    blocos[i][j] = ' '; // Preencher com espaço se necessário
+                }
+            }
+        }
+        
+        // Construir a string criptografada lendo por colunas
+        StringBuilder resultado = new StringBuilder();
+        
+        for (int col = 0; col < 5; col++) {
+            for (int lin = 0; lin < numBlocos; lin++) {
+                resultado.append(blocos[lin][col]);
+            }
+            
+            // Adicionar asterisco, exceto após a última coluna
+            if (col < 4) {
+                resultado.append('*');
+            }
+        }
+        
+        return resultado.toString();
+    }
+}
